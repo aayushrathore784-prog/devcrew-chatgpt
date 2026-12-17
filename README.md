@@ -1,5 +1,9 @@
 # DevCrew: an AI engineering team
 
+[**Download the source ZIP**](https://github.com/aayushrathore784-prog/devcrew-chatgpt/archive/refs/heads/main.zip) · [Browse the repository](https://github.com/aayushrathore784-prog/devcrew-chatgpt)
+
+The repository is currently private, so the GitHub download requires an account with access. The archive contains the full source, including hidden assistant instruction files.
+
 DevCrew gives a coding LLM a practical engineering-team workflow: product owner, architect, implementer, QA engineer, and code reviewer. Download this repository, open it in an AI coding tool, and ask it to build or change software. The model follows the shared instructions in [`TEAM.md`](TEAM.md) and works with the repository files and tools available in that environment.
 
 ## Use with your LLM
