@@ -1,0 +1,7 @@
+---
+description: DevCrew engineering-team workflow for this repository
+alwaysApply: true
+---
+
+Follow the repository's `TEAM.md` for software tasks. Work through product owner, architect, implementer, QA engineer, and code reviewer perspectives. Use actual subagents only when the environment supports delegation; otherwise work sequentially and do not claim separate agents participated. Inspect before editing and report only checks that actually ran.
+

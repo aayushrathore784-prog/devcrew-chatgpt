@@ -1,6 +1,18 @@
-# DevCrew for ChatGPT
+# DevCrew: an AI engineering team
 
-DevCrew is a ChatGPT plugin that turns a short software brief into a project using a small API-powered coding team. ChatGPT provides the interface; the hosted MCP service stores project files and coordinates specialist calls to the OpenAI Responses API.
+DevCrew gives a coding LLM a practical engineering-team workflow: product owner, architect, implementer, QA engineer, and code reviewer. Download this repository, open it in an AI coding tool, and ask it to build or change software. The model follows the shared instructions in [`TEAM.md`](TEAM.md) and works with the repository files and tools available in that environment.
+
+## Use with your LLM
+
+1. Download or clone this repository and open the folder in your coding assistant (for example, Claude Code, Gemini CLI, GitHub Copilot, Cursor, Windsurf, or another tool that reads repository instructions).
+2. Ask for the software you want. The included `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.cursor/rules/devcrew.mdc`, and `.windsurfrules` point those assistants to the same `TEAM.md` workflow.
+3. For a chat-only LLM that cannot open a repository, upload `TEAM.md` and the relevant project files, then ask it to work through the roles. It can only edit or test files if that chat environment provides those capabilities.
+
+The role instructions work across models; the tools and autonomy depend on the LLM product. If the platform has real subagents, the instructions allow it to delegate. Otherwise the model works through the roles in sequence and must not pretend it used separate agents. This local workflow does not require a DevCrew account, hosted server, or separate model API key.
+
+## Optional hosted ChatGPT team
+
+This repository also includes an optional ChatGPT app with an authenticated hosted MCP service. It runs distinct API calls for the product owner, architect, implementer, QA engineer, repair engineer when needed, and reviewer. This mode requires hosting, OAuth, and an OpenAI API key, with API usage billed separately from a ChatGPT subscription.
 
 ## What the team does
 
@@ -21,6 +33,8 @@ Per-user defaults are five builds per 24 hours and 50 stored projects. Adjust th
 
 ## Contents
 
+- `TEAM.md` — portable engineering-team operating instructions for any repo-aware LLM.
+- `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/`, `.cursor/`, `.windsurfrules` — instruction-file adapters for popular coding assistants.
 - `server/` — authenticated MCP server and API agent pipeline.
 - `plugin/` — ChatGPT plugin instructions and package manifest template.
 - `compose.yaml` — single-instance container deployment.
@@ -47,7 +61,7 @@ docker compose up --build -d
 
 Put a TLS reverse proxy in front of port 8000. Set `PUBLIC_BASE_URL` to the HTTPS origin (without `/mcp`) and `MCP_URL` to its `/mcp` endpoint. Keep one server replica: the first version uses a local SQLite database and in-process build jobs. Back up the persistent `/data` volume.
 
-## Connect ChatGPT desktop
+## Connect ChatGPT desktop (hosted mode)
 
 1. Run `python scripts/render_mcp_config.py` to create `plugin/mcp.json` from your deployed URL and OAuth client settings.
 2. Open this folder in ChatGPT desktop and restart the app.
