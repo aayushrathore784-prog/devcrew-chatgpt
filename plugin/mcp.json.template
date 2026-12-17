@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "devcrew": {
+      "type": "streamable-http",
+      "url": "https://REPLACE-WITH-YOUR-HOST/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://REPLACE-WITH-YOUR-OIDC-PROVIDER/authorize",
+            "tokenUrl": "https://REPLACE-WITH-YOUR-OIDC-PROVIDER/oauth/token",
+            "client": {
+              "mode": "provided",
+              "clientId": "REPLACE-WITH-PUBLIC-OAUTH-CLIENT-ID",
+              "tokenEndpointAuthMethod": "none"
+            },
+            "baseScopes": ["devcrew:use"]
+          }
+        }
+      }
+    }
+  }
+}
+

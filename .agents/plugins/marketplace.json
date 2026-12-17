@@ -1,0 +1,21 @@
+{
+  "name": "devcrew-local",
+  "interface": {
+    "displayName": "DevCrew Local"
+  },
+  "plugins": [
+    {
+      "name": "devcrew-chatgpt",
+      "source": {
+        "source": "local",
+        "path": "./plugin"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer tools"
+    }
+  ]
+}
+

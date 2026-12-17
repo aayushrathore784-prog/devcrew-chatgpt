@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "devcrew-chatgpt",
+  "version": "0.1.0",
+  "description": "Coordinate a product owner, architect, implementer, QA engineer, repair engineer, and reviewer to build software projects from ChatGPT.",
+  "license": "Apache-2.0",
+  "keywords": ["software development", "coding", "multi-agent", "project builder"],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/devcrew/SKILL.md",
+      "interface": {
+        "displayName": "DevCrew",
+        "shortDescription": "Build software with an API-powered coding team",
+        "longDescription": "Plan, implement, QA, repair, and review software projects through a hosted, authenticated MCP server.",
+        "developerName": "DevCrew",
+        "category": "Developer tools",
+        "capabilities": ["Read", "Write"],
+        "defaultPrompt": [
+          "Use DevCrew to build a responsive project tracker with local storage.",
+          "Use DevCrew to improve one of my existing projects."
+        ],
+        "brandColor": "#243B63"
+      }
+    }
+  }
+}
+

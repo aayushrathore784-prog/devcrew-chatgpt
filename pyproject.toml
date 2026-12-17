@@ -1,0 +1,16 @@
+[project]
+name = "devcrew-chatgpt"
+version = "0.1.0"
+description = "An authenticated MCP app for an API-powered coding team in ChatGPT"
+requires-python = ">=3.11"
+dependencies = [
+  "mcp==1.30.0",
+  "openai>=2.8,<3",
+  "PyJWT[crypto]>=2.10,<3",
+  "PyYAML>=6.0,<7",
+  "uvicorn[standard]>=0.34,<1",
+]
+
+[tool.uv]
+package = false
+
