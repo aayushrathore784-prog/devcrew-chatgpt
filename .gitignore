@@ -2,5 +2,6 @@
 data/
 __pycache__/
 *.py[cod]
+*.egg-info/
 plugin/mcp.json
 
