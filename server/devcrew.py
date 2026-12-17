@@ -4,6 +4,7 @@ import asyncio
 import json
 import os
 import time
+from pathlib import Path
 from typing import Annotated
 from urllib.parse import urlparse
 
@@ -32,6 +33,7 @@ PUBLIC_BASE_URL = os.environ.get("PUBLIC_BASE_URL", "http://localhost:8000").rst
 MCP_URL = os.environ.get("MCP_URL", PUBLIC_BASE_URL + "/mcp").rstrip("/")
 OAUTH_SCOPE = os.environ.get("OIDC_REQUIRED_SCOPE", "devcrew:use")
 SECURITY_META = {"securitySchemes": [{"type": "oauth2", "scopes": [OAUTH_SCOPE]}]} if APP_ENV == "production" else {"securitySchemes": [{"type": "noauth"}]}
+TEAM_UI_URI = "ui://devcrew/team-dashboard.html"
 MAX_ACTIVE = max(1, int(os.environ.get("MAX_ACTIVE_BUILDS", "2")))
 build_slots = asyncio.Semaphore(MAX_ACTIVE)
 active_tasks: set[asyncio.Task] = set()
@@ -83,6 +85,17 @@ mcp = FastMCP(
 store.init_db()
 
 
+@mcp.resource(
+    TEAM_UI_URI,
+    name="DevCrew live team dashboard",
+    description="A visual view of the coding team roles and current build progress.",
+    mime_type="text/html;profile=mcp-app",
+    meta={"ui": {"prefersBorder": True}},
+)
+def team_dashboard() -> str:
+    return (Path(__file__).parent / "team_dashboard.html").read_text(encoding="utf-8")
+
+
 def _user_id() -> str:
     token = get_access_token()
     if token and token.subject:
@@ -132,7 +145,7 @@ def _schedule_build(user_id: str, project_id: str, run_id: str, brief: str) -> N
     title="Start a coding team build",
     description="Use this to have the DevCrew backend team plan, implement, QA, repair, and review a software project. Returns immediately with a run ID; poll get_build_status until complete.",
     annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, openWorldHint=False),
-    meta=SECURITY_META,
+    meta={**SECURITY_META, "ui": {"resourceUri": TEAM_UI_URI}},
 )
 async def start_build(
     brief: Annotated[str, "What software to build or change. Include constraints and preferred stack if known."],

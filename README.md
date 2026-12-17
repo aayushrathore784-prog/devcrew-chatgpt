@@ -12,7 +12,7 @@ The role instructions work across models; the tools and autonomy depend on the L
 
 ## Optional hosted ChatGPT team
 
-This repository also includes an optional ChatGPT app with an authenticated hosted MCP service. It runs distinct API calls for the product owner, architect, implementer, QA engineer, repair engineer when needed, and reviewer. This mode requires hosting, OAuth, and an OpenAI API key, with API usage billed separately from a ChatGPT subscription.
+This repository also includes an optional ChatGPT app with an authenticated hosted MCP service. It runs distinct API calls for the product owner, architect, implementer, QA engineer, repair engineer when needed, and reviewer. In ChatGPT and other MCP Apps compatible clients, starting a build opens an embedded visual dashboard showing team roles, the active stage, progress, and final QA/review status. Clients that do not render MCP Apps still use the tools normally. This mode requires hosting, OAuth, and an OpenAI API key, with API usage billed separately from a ChatGPT subscription.
 
 ## What the team does
 
@@ -37,6 +37,7 @@ Per-user defaults are five builds per 24 hours and 50 stored projects. Adjust th
 - `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/`, `.cursor/`, `.windsurfrules` — instruction-file adapters for popular coding assistants.
 - `server/` — authenticated MCP server and API agent pipeline.
 - `plugin/` — ChatGPT plugin instructions and package manifest template.
+- `server/team_dashboard.html` — embedded MCP Apps team progress dashboard.
 - `compose.yaml` — single-instance container deployment.
 - `.env.example` — required deployment settings.
 
@@ -68,7 +69,7 @@ Put a TLS reverse proxy in front of port 8000. Set `PUBLIC_BASE_URL` to the HTTP
 3. Install DevCrew from the Plugins Directory's **DevCrew Local** marketplace and connect OAuth when prompted.
 4. In a new chat, select `@DevCrew` and ask it to build something, for example: “Build a responsive habit tracker with local storage and a weekly progress view.”
 
-The skill guides ChatGPT to start a build, wait for the team, run static checks, and return a temporary download link. Project source and prompts are sent to the OpenAI API for the backend agents. The MCP service keeps project files partitioned by the authenticated user subject.
+The skill guides ChatGPT to start a build, follow the embedded dashboard, run static checks, and return a temporary download link. Project source and prompts are sent to the OpenAI API for the backend agents. The MCP service keeps project files partitioned by the authenticated user subject.
 
 ## Limits in this first version
 

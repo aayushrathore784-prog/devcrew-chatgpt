@@ -12,7 +12,7 @@ Use the DevCrew MCP tools to create and update software projects. The backend te
 1. For a new project, infer a short project name from the request. For an existing project, call `list_projects` and match the user's stated project; ask which one only if there are multiple plausible matches.
 2. If the user requests autonomous decisions, proceed with sensible assumptions and include them in the final report. Otherwise, ask at most one short question when an answer materially changes the solution.
 3. Call `start_build` with the full brief, project name, and optional project ID. Tell the user that project details and files are sent to the configured OpenAI API for the backend agents.
-4. Call `get_build_status` with `wait_seconds: 15` until status is `completed` or a terminal failure is returned. Do not start another run for the same project while one is active.
+4. Starting the build opens the visual team dashboard in clients that support MCP Apps. Use it to follow the active role and progress. Also call `get_build_status` with `wait_seconds: 15` until status is `completed` or a terminal failure is returned; do not claim the dashboard itself has completed until the tool reports a terminal status. Do not start another run for the same project while one is active.
 5. When completed, call `run_static_checks`, then `download_project`. Return the temporary ZIP link and a concise summary of the roles, output, QA/reviewer findings, static checks, and API token usage.
 6. If static checks fail, start one follow-up run on the same project with the failures in the brief. Then recheck and provide the latest archive link.
 7. If a run fails, report its stage and error. Do not claim files were generated unless the tool result confirms it.
