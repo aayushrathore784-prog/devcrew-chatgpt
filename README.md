@@ -2,7 +2,7 @@
 
 [**Download the source ZIP**](https://github.com/aayushrathore784-prog/devcrew-chatgpt/archive/refs/heads/main.zip) · [Browse the repository](https://github.com/aayushrathore784-prog/devcrew-chatgpt)
 
-The repository is currently private, so the GitHub download requires an account with access. The archive contains the full source, including hidden assistant instruction files.
+The repository is public. The archive contains the full source, including hidden assistant instruction files.
 
 DevCrew gives a coding LLM a practical engineering-team workflow: product owner, architect, implementer, QA engineer, and code reviewer. Download this repository, open it in an AI coding tool, and ask it to build or change software. The model follows the shared instructions in [`TEAM.md`](TEAM.md) and works with the repository files and tools available in that environment.
 
@@ -13,6 +13,8 @@ DevCrew gives a coding LLM a practical engineering-team workflow: product owner,
 3. For a chat-only LLM that cannot open a repository, upload `TEAM.md` and the relevant project files, then ask it to work through the roles. It can only edit or test files if that chat environment provides those capabilities.
 
 The role instructions work across models; the tools and autonomy depend on the LLM product. If the platform has real subagents, the instructions allow it to delegate. Otherwise the model works through the roles in sequence and must not pretend it used separate agents. This local workflow does not require a DevCrew account, hosted server, or separate model API key.
+
+If an LLM account reaches its usage limit mid-task, DevCrew prepares a copy-ready handoff prompt with the task state and next steps so the user can continue in another session or another account they are authorized to use. See [`HANDOFF_PROMPT.md`](HANDOFF_PROMPT.md).
 
 ## Optional hosted ChatGPT team
 
@@ -38,6 +40,7 @@ Per-user defaults are five builds per 24 hours and 50 stored projects. Adjust th
 ## Contents
 
 - `TEAM.md` — portable engineering-team operating instructions for any repo-aware LLM.
+- `HANDOFF_PROMPT.md` — continuation prompt template for switching LLM sessions or accounts.
 - `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/`, `.cursor/`, `.windsurfrules` — instruction-file adapters for popular coding assistants.
 - `server/` — authenticated MCP server and API agent pipeline.
 - `plugin/` — ChatGPT plugin instructions and package manifest template.
